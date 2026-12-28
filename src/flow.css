@@ -1,0 +1,19 @@
+:root{--night:#0e1116;--soft:#161b22;--text:#eef0f3;--accent:#ff7a59}
+html{scroll-behavior:smooth}body{background:var(--night)}
+main>section.sec,main>section.lab,main>section.contact{background:var(--night);color:var(--text);padding:56px max(6vw,calc(50vw - 430px));border:0;border-radius:0}
+main>section.sec:nth-of-type(odd){background:var(--soft)}
+main h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:4px 0 24px;text-align:center}main h3{font-size:1.25rem}
+.kicker{margin:0;text-align:center;font:700 .75rem Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.next{display:block;width:max-content;max-width:100%;margin:36px auto 0;padding:9px 18px;border:1px solid #ffffff2e;border-radius:30px;color:inherit;font:600 .8rem Manrope;text-decoration:none;text-align:center;transition:.3s}.next:hover{border-color:var(--accent);translate:0 4px}
+.hook{display:block;width:max-content;max-width:92%;margin:0 auto;padding:12px 22px;border-radius:40px;background:var(--accent);color:#14100e;font:800 .9rem Manrope;text-decoration:none;text-align:center;position:relative;z-index:2}
+.passport,.case,.case:nth-child(even){background:#ffffff0a;color:var(--text);border:1px solid #ffffff1c;border-radius:16px;box-shadow:none;rotate:0deg}
+.case:hover{border-color:var(--accent);translate:0 -5px}.case li{color:#14201c}.case .button{background:var(--text);color:var(--night)}
+.tape{rotate:0deg;scale:1;background:var(--accent);font-size:1rem}
+.book{max-width:700px;margin:auto;padding:18px;gap:28px}.big img{height:300px}#small img{height:160px}.big figcaption{font-size:1.4rem}
+#pile{min-height:350px}#pile button{width:min(230px,70%)}#pile img{height:250px}
+#badges{gap:22px}#badges figure{width:170px}#badges img{height:170px}
+#mosaic{columns:5 130px}#mosaic img{transition:.3s}#mosaic button:hover img{filter:brightness(1.15);scale:1.03}
+.rise{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.rise.shown{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform-origin:left;scale:0 1;z-index:30}
+@media(max-width:700px){.big img{height:260px}#small img{height:130px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
