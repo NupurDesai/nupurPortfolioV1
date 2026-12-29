@@ -1,5 +1,7 @@
 import './style.css';
 import './magic.js';
+import './designs.js';
+import './guard.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Optional Formspree integration: set your endpoint here before deploying.
@@ -62,13 +64,13 @@ $$('.drag').forEach(d => {
   d.onpointerdown = e => { if (e.target.closest('a') || e.pointerType === 'touch') return; e.preventDefault(); sx = e.clientX - x; sy = e.clientY - y; d.style.zIndex = ++z; d.setPointerCapture(e.pointerId); };
   d.onpointermove = e => { if (!d.hasPointerCapture(e.pointerId)) return; x = e.clientX - sx; y = e.clientY - sy; d.style.translate = `${x}px ${y}px`; };
 });
-const lines = '$ whoami\nnupur, backend developer\n$ uptime\nshipping since Aug 2024\n$ status\nready for hard problems';
+const lines = '$ whoami\nnupur, backend developer\n$ uptime\nshipping since Aug 2024\n$ status\nready for challenging problems';
 let c = still ? lines.length : 0;
 const type = () => { $('#typer').textContent = lines.slice(0, c) + '▌'; if (c++ < lines.length) setTimeout(type, 45); };
 type();
 $$('.run').forEach(b => b.onclick = () => $$('.run').length && [...b.parentElement.querySelectorAll('li')].forEach((li, i) => { li.classList.remove('lit'); setTimeout(() => li.classList.add('lit'), still ? 0 : i * 450); }));
 $$('.kit button').forEach(b => b.onclick = () => { $('#kitout').textContent = `${b.lastChild.textContent}: packed for ${b.dataset.g.toLowerCase()}.`; });
-const replies = { help: 'about, skills, projects, trek, contact', about: 'Backend developer in Mumbai who connects systems and automates checks.', skills: 'Java, Spring Boot, TIBCO, IBM MQ, Apigee, Python, SQL.', projects: 'PayTrace, health-check automation, TIBCO monitor, RAG assistant.', trek: '🏔️ Intern → Software engineer → APS Automation → next summit.', contact: 'Scroll to the bottom and post me a note.', 'sudo hire nupur': 'Permission granted. 🎉 Now use the contact form.' };
+const replies = { help: 'about, skills, projects, trek, contact', about: 'I build backends, get systems talking and automate the boring bits.', skills: 'Java, Spring Boot, TIBCO, IBM MQ, Apigee, Python, SQL.', projects: 'PayTrace, health-check automation, TIBCO monitor, RAG assistant.', trek: '🏔️ Intern → Software engineer → APS Automation → next summit.', contact: 'Scroll to the bottom and post me a note.', 'sudo hire nupur': 'Permission granted. 🎉 Now use the contact form.' };
 const runCmd = v => { const k = v.trim().toLowerCase(); if (!k) return; const p = document.createElement('p'); p.textContent = `$ ${k}\n${replies[k] || 'Command not found. Try help.'}`; $('#out').append(p); $('#out').scrollTop = 1e6; };
 $('#cmd').onkeydown = e => { if (e.key === 'Enter') { runCmd(e.target.value); e.target.value = ''; } };
 $$('.chips button').forEach(b => b.onclick = () => runCmd(b.textContent));
@@ -80,3 +82,4 @@ $$('main section').forEach(s => spy.observe(s));
 import './flow.js';
 import './story.js';
 import './contact.js';
+import './modes.js';

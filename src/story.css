@@ -14,3 +14,40 @@ main>section{border-bottom:2px dashed #ffffff1f}
 .case:nth-child(odd),.trail li:nth-child(odd){border-style:dashed}
 @media(max-width:800px){.flips{grid-template-columns:1fr 1fr}.cube{display:none}.scraps i:nth-child(odd){display:none}}
 @media(prefers-reduced-motion:reduce){.scraps i{animation:none}}
+
+/* Project cards that follow the current mode */
+main .cases .case{--a:var(--ma,#ff7a59);color:#f4f5f7;padding:34px 24px 24px;rotate:0deg;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--a) 18%,var(--m1,#12171e)),var(--m1,#12171e) 65%);
+  border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-radius:18px;
+  box-shadow:0 16px 36px #0007;transition:box-shadow .3s,translate .3s}
+main .cases .case:hover{translate:0 -6px;box-shadow:0 0 32px color-mix(in srgb,var(--a) 40%,transparent)}
+main .cases .case h3{color:#fff;margin:10px 0 14px;line-height:1.15}
+main .cases .case p{line-height:1.65;color:#d7dae0}
+main .cases .case p b{color:var(--a)}
+main .cases .case em{color:var(--a);border-color:var(--a);border-radius:20px;rotate:0deg}
+main .cases .case li{background:#ffffff12;color:#fff;border:1px solid #ffffff26}
+main .cases .case li.lit{background:var(--a);color:#101014;border-color:var(--a)}
+main .cases .case .button{background:var(--a);color:#101014}
+
+.top{position:fixed;right:28px;bottom:14px;z-index:28;padding:10px 16px;border-radius:30px;background:var(--ma,#ff7a59);color:#101014;font:800 .85rem Manrope;text-decoration:none;box-shadow:0 8px 20px #0007}
+.top:hover{translate:0 -4px}
+
+/* Signature seal: small, top left of contact */
+main > section#contact { position: relative; }
+main > section#contact svg.seal {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 100px;
+  height: 100px;
+  margin: 0;
+  z-index: 2;
+  fill: var(--ma, #ff7a59);
+}
+.seal g { transform-origin: 60px 60px; animation: seal 18s linear infinite; }
+.seal g text { font: 800 10px Manrope, sans-serif; }
+.seal .nd { font: 900 30px var(--big); text-anchor: middle; }
+@keyframes seal { to { rotate: 360deg; } }
+@media (max-width: 700px) {
+  main > section#contact svg.seal { width: 70px; height: 70px; top: 10px; left: 10px; }
+}
