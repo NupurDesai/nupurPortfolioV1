@@ -79,3 +79,4 @@ const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && l
 $$('main section').forEach(s => spy.observe(s));
 import './flow.js';
 import './story.js';
+import './contact.js';
