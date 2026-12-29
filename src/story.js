@@ -41,8 +41,18 @@ const enter = s => {
   if (calm) return;
   [...s.children].filter(x => !x.matches('.scraps, dialog')).forEach((x, j) => x.animate([{ opacity: 0, transform: 'perspective(900px) rotateX(-45deg) translateY(70px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: j * 90, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
   if (first) return;
-  turn.textContent = `${prop} ${name}`;
-  turn.animate([{ translate: '-110% 0', rotate: '-4deg' }, { translate: '0 0', rotate: '-2deg', offset: .35 }, { translate: '0 0', rotate: '-2deg', offset: .65 }, { translate: '110% 0', rotate: '1deg' }], { duration: 1100, easing: 'ease-in-out' });
+  announce(prop, name, i);
+};
+// Chapter card: waits until scrolling settles, unfolds, holds, folds away
+let timer, showing;
+const announce = (prop, name, i) => {
+  clearTimeout(timer); showing?.cancel();
+  timer = setTimeout(() => {
+    turn.innerHTML = `<small>Chapter ${i}</small>${prop} ${name}`;
+    const open = { opacity: 1, transform: 'perspective(600px) rotateX(0deg)' };
+    const shut = { opacity: 0, transform: 'perspective(600px) rotateX(-95deg)' };
+    showing = turn.animate([shut, { ...open, offset: .18 }, { ...open, offset: .85 }, shut], { duration: 3000, easing: 'ease-in-out' });
+  }, 300);
 };
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && enter(e.target)), { rootMargin: '-45% 0px -50% 0px' });
 sections.forEach(s => io.observe(s));
