@@ -5,8 +5,8 @@ import './guard.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Optional Formspree integration: set your endpoint here before deploying.
-const FORMSPREE_URL='';
-const EMAIL='hello@nupurdesai.netlify.app'; // put your real email here
+const FORMSPREE_URL='https://formspree.io/f/xppqkyeo';
+const EMAIL='nupurdesai70@gmail.com'; // put your real email here
 $('#form').addEventListener('submit',async e=>{
  e.preventDefault();const form=e.currentTarget,status=$('#status'),button=form.querySelector('button');
  if(!FORMSPREE_URL){const d=new FormData(form);location.href=`mailto:${EMAIL}?body=${encodeURIComponent(d.get('message')+'\n\n'+d.get('name'))}`;status.textContent='Opening your email app. Press send there to post it.';return;}

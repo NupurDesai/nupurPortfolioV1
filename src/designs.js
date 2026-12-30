@@ -5,7 +5,7 @@ const start = () => {
   if (!cards.length) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelector('#designs p:not(.kicker)').textContent = `${cards.length} designs, made by me in Canva. Slide to browse, click to enlarge.`;
+  document.querySelector('#designs p:not(.kicker)').textContent = `I’ve got an eye for some design too..`;
 
   cards.forEach(card => {
     card.style.rotate = '';

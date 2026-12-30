@@ -5,7 +5,7 @@ const main = document.querySelector('main');
 
 // Two sides of the story
 document.querySelector('#work').before(el('section', 'sec sides', `<h2>Front of house, back of house</h2><div class="flips">${[
-  ['What you click', 'HTML, CSS, JavaScript'], ['What answers', 'Java, Spring Boot, REST, SOAP'], ['What carries it', 'IBM MQ, TIBCO, Apigee, CFT'], ['What remembers', 'SQL, PostgreSQL'], ['What runs at night', 'Python, Linux, Autosys'], ['What I am curious about', 'Retrieval and RAG']
+  ['What you click', 'HTML, CSS, JavaScript'], ['What answers', 'Java, Spring Boot, REST, SOAP,Python'], ['What carries it', 'IBM MQ, TIBCO, Apigee'], ['What remembers', 'SQL, PostgreSQL'], ['What helps it run ', 'Linux, Autosys'], ['Where it all runs', 'Docker, GCP']
 ].map(([a, b]) => `<button type="button"><span>${a}<small>flip me</small></span><span>${b}</span></button>`).join('')}</div>`));
 document.querySelectorAll('.flips button').forEach(b => b.onclick = () => b.classList.toggle('turned'));
 
